@@ -20,9 +20,14 @@ eFootball 23 (Java) is a Java ME (J2ME) mobile football game. This project ports
 - **LAN (JAR version):** Radmin VPN (PC only), ZeroTier (phones and PC), or local network. LAN is currently the most reliable option.
 - The server address and port are editable in the JAR versions, so you can host your own server and share the address and port with other players.
 
+## Download the .jar
+- [eFootball 23 Java by Ayenaye (.jar)](https://www.mediafire.com/file/pi9i3d7lmmji3px/efootball23-java-by-ayenaye.jar/file)
+
+You can also download it from the website by clicking the PES ball.
+
 ## Play on emulators
 - PC: [KEmulator 2.22.1](https://github.com/shinovon/KEmulator/releases/tag/v2.22.1)
-- Android: J2ME Loader (releases on GitHub and Google Play)
+- Android: [J2ME Loader (GitHub)](https://github.com/nikita36078/J2ME-Loader/releases/tag/1.8.2) or [J2ME Loader (Google Play)](https://play.google.com/store/apps/details?id=ru.playsoftware.j2meloader&hl=en)
 
 ## How it works
 A Cloudflare Worker serves the game and the multiplayer relay (Workers Static Assets plus a SQLite-backed Durable Object over WebSocket). See [`DEPLOY.md`](DEPLOY.md) for deployment steps.
