@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>eFootball 23</title><meta name="application-name" content="eFootball 23"><link rel="stylesheet" href="e23-shell.css?v=e23-buffer-2"></head><body>
+<canvas id="game" width="240" height="320" aria-label="eFootball 23 game screen" tabindex="0"></canvas>
+<div id="e23-messages">
+<div id="e23-status" role="status">Loading eFootball 23…</div><div id="notice" role="status" hidden></div>
+<section id="multiplayer-status" class="pfs-group" aria-label="Multiplayer status" hidden>
+  <p id="network-message" role="status" aria-live="polite"></p>
+  <div id="room-code-box" hidden><span>Room code</span> <strong id="room-code"></strong> <button class="pfs-action" type="button" id="copy-room">Copy code</button></div>
+  <button class="pfs-action" type="button" id="cancel-network" hidden>Cancel</button>
+</section>
+</div>
+<dialog id="join-room-dialog" class="pfs-dialog" aria-labelledby="join-room-title">
+  <form id="join-room-form">
+    <header class="pfs-header"><h2 id="join-room-title">Join a private match</h2></header><div class="pfs-body">
+    <p>Open the same game link as the host and enter their room code.</p>
+    <label for="join-room-code">Room code</label>
+    <input id="join-room-code" name="code" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="10-character code" required>
+    <p id="join-room-error" role="alert"></p>
+    <div><button class="pfs-action" type="submit">Join match</button> <button class="pfs-action" type="button" id="cancel-join">Cancel</button></div>
+  </div></form>
+</dialog>
+<script src="browser-display.js"></script>
+<script src="e23-net-stats.js?v=e23-buffer-2"></script>
+<script src="pes-workbench.js"></script>
+<script src="pes-settings.js?v=e23-jar-refresh-1"></script>
+<script src="png.js"></script><script src="host.js?v=classic-name-fix"></script><script src="e23.wasm-runtime.js"></script><script src="audio.js"></script><script src="multiplayer.js?v=e23-matchmaking-2"></script><script src="boot.js?v=e23-low-memory-hud-stamina-1"></script>
+</body></html>

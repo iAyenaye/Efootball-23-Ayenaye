@@ -1,0 +1,3 @@
+TeaVM WasmGC runtime 0.13.1 — Apache-2.0 (TeaVM-LICENSE.txt).
+pngjs 7.0.0 browser bundle — MIT (png-LICENSE.txt).
+Original e23 game code and assets retain their notices and ownership.

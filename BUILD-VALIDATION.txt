@@ -1,0 +1,20 @@
+efootball23-java — release validation
+
+Passed: configuration against the official Wrangler 4.166.0 schema; JavaScript syntax; game assets present and unchanged apart from the outer HTML title and help. Chromium 150 loaded the game from an HTTPS test fixture, reported Running in WebAssembly, and rendered frames without browser exceptions.
+
+Passed in Cloudflare's local workerd runtime with a SQLite-backed E23Room Durable Object and real WebSockets over a local socket:
+- HTTP health, API routing, and asset binding passed
+- Public matchmaking, binary forwarding in both directions, ordering and peer departure passed
+- Private host/join, missing room handling, binary forwarding and peer departure passed
+
+Not tested: deployment to a Cloudflare account and a complete two-player gameplay session. See README.md for the live check after deployment.
+
+PES CLASSIC name fix: Chromium canvas regression passed with the three magenta shades from the screenshots. Black and white glyph pixels, other surfaces and non-key colors remained unchanged. The WebAssembly client started and rendered frames. This update was not deployed.
+
+Input-buffer regression: Chromium ran two game clients with 1-tick and 2-tick settings against the in-process relay fixture. Both exchanged input ticks without a browser runtime error; the 2-tick client advanced through setup into the pre-match intro. This test does not cover deployment to Cloudflare or a complete live two-player session.
+
+Online pause/replay regression (two local Chromium clients running the game against a simulated relay): passed at 0, 1, 2 and 3 ticks, plus a mixed 0/3 lobby (negotiated 3). For each case, both clients entered pause, accepted pause menu inputs, opened instant replay, accepted live replay control inputs, returned to the pause menu and resumed exchanging gameplay ticks at the negotiated delay. This update was not deployed to Cloudflare.
+
+Online frame-pacing regression: deterministic JavaScript client/relay harness compared the prior and patched scheduler at 0, 1, 2 and 3 ticks, with ordered tick packets and deliberately late packet arrivals. It verified sequential payload delivery, neutral buffer priming, prompt pause-control handling, and no overlapping asynchronous frame calls. After a missed tick, mean retry latency decreased from 52.0 ms to about 5.3 ms at 1–3 ticks; at 0 ticks it decreased from about 60.7 ms to 34.0 ms. This is a deterministic mocked timing test, not a live two-player or real-network test.
+
+Matchmaking startup regression: the compiled browser game was run in Chromium against a simulated WebSocket relay. With sprint on and the input buffer off, a single Online selection survived a dropped first handshake, entered the queue on the second connection, and accepted a match without pressing Back. Additional Chromium checks covered duplicate starts, stale socket events, the retry limit, cancellation, peer departure, relay rejection, and private host/join signaling. No live Cloudflare deployment or full gameplay session was tested for this change.

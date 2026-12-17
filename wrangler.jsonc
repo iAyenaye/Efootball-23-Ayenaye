@@ -1,0 +1,35 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/npm/wrangler@4.166.0/config-schema.json",
+  "name": "efootball23-java",
+  "main": "relay/worker.mjs",
+  "compatibility_date": "2025-05-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ],
+    "not_found_handling": "none"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "E23_ROOMS",
+        "class_name": "E23Room"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "e23-v1",
+      "new_sqlite_classes": [
+        "E23Room"
+      ]
+    }
+  ],
+  "observability": {
+    "enabled": false
+  }
+}
